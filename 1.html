@@ -1,0 +1,163 @@
+<<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ครบรอบ 4 เดือน💖</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: "Comic Sans MS", sans-serif;
+      text-align: center; color: white;
+    }
+    .page {
+      display: none;
+      height: 100vh;
+      box-sizing: border-box;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .active { display: flex; }
+    button {
+      margin: 10px; padding: 12px 20px; border: none;
+      border-radius: 10px; font-size: 18px; cursor: pointer;
+    }
+    .hearts { position: fixed; top:0; left:0; width:100%; height:100%;
+      pointer-events:none; overflow:hidden; z-index:9999; }
+    .heart { position:absolute; font-size:30px; animation:floatUp 3.5s linear; }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity:1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity:0; }
+    }
+    
+    .hero-img { width:180px; height:180px; object-fit:contain; margin-top:20px; }
+  </style>
+</head>
+<body>
+
+  <!-- หน้า 1 -->
+  <div id="intro1" class="page active" style="background: skyblue;">
+    <h1>อันยองน้าา 🐻🐱</h1>
+
+    <img class="hero-img" src="https://i.postimg.cc/xdLL46DH/05-B73735-CC15-4444-9533-C14676-D6-F213.png">
+    <button onclick="gotoPage('intro2')">ต่อไป ➡️</button>
+  </div>
+
+  <!-- หน้า 2 -->
+  <div id="intro2" class="page" style="background: rgb(164, 225, 164);">
+    <h1>มาตอบคำถามลุ้นรับรางวัลกัน 🎁</h1>
+    <button onclick="gotoPage('intro3')">เริ่มเลย ➡️</button>
+  </div>
+
+  <!-- หน้า 3 -->
+  <div id="intro3" class="page" style="background: rgb(185, 117, 183);">
+    <h1>เริ่มกันเยย 😊</h1>
+    <button onclick="gotoPage('q1')">ต่อไป ➡️</button>
+  </div>
+
+  <!-- คำถาม 1 -->
+  <div id="q1" class="page" style="background: pink; color: #000;">
+    <h2>วันนี้วันอะไรคะ?</h2>
+    <button style="background: rgb(244, 242, 150); color:white;" onclick="gotoPage('wrong')">วันพุธ</button>
+    <button style="background: rgb(179, 114, 186); color:white;" onclick="gotoPage('q2')">วันครบรอบของเรา เย้!</button>
+  </div>
+
+  <!-- คำตอบผิด -->
+  <div id="wrong" class="page" style="background: rgb(156, 32, 32);">
+    <h2>😭 กรี๊ดดดด ให้โอกาสตอบใหม่ค่ะ </h2>
+    <!-- กลับไปคำถาม 1 โดยใช้ id ชื่อ 'q1' -->
+    <button onclick="gotoPage('q1')">กลับไปตอบอีกครั้ง</button>
+  </div>
+
+  <!-- คำถาม 2 -->
+  <div id="q2" class="page" style="background: purple;">
+    <h2>คุณรู้สึกยังไงกับแฟนของคุณ?</h2>
+    <button style="background: rgb(212, 25, 172); color:white;" onclick="gotoPage('q3')">รัก 💕</button>
+    <button style="background: rgb(141, 44, 171); color:white;" onclick="gotoPage('q3')">รักมากๆ ❤️</button>
+  </div>
+
+  <!-- คำถาม 3 -->
+  <div id="q3" class="page" style="background: pink; color:#000;">
+    <h2>คุณอยากได้อะไรเป็นของรางวัลในการตอบคำถามคะ?</h2>
+    <button style="background: rgb(74, 158, 195); color:white;" onclick="gotoPage('reward1')">จุ๊บ 😘</button>
+    <button style="background: rgb(204, 80, 97); color:white;" onclick="gotoPage('reward2')">จุ๊บเยอะๆเลย 😍</button>
+  </div>
+
+  <!-- รางวัล 1 -->
+  <div id="reward1" class="page" style="background: rgb(238, 179, 236); color:#000;">
+    <h2>คุณได้สิทธินั้นเดี๋ยวนี้ 💋💋💋</h2>
+    <button onclick="gotoPage('final')">ต่อไป ➡️</button>
+  </div>
+
+  <!-- รางวัล 2 -->
+  <div id="reward2" class="page" style="background: rgb(230, 121, 157); color:#000;">
+    <h2>คุณได้สิทธินั้นเดี๋ยวนี้ 💋</h2>
+    <button onclick="gotoPage('final')">ต่อไป ➡️</button>
+  </div>
+
+  <!-- หน้าสุดท้าย -->
+  <div id="final" class="page" style="background: rgb(255, 141, 208); color:#000;">
+    <h1>สุขสันต์วันครบรอบนะคะที่รัก ❤️<br>รักพี่หมีนะคะ 🐻</h1>
+     <img src="https://i.postimg.cc/wvwv3NYY/7e0aea9f-2984-45fb-8d6e-b08515284b89.jpg" alt="รูปของเรา" style="max-width:250px; margin-top:20px; border-radius:20px;">
+    <button onclick="showHearts()">💘จิ้มๆเร็ว 💘</button>
+  </div>
+
+  <div class="hearts"></div>
+
+<script>
+  let currentPage = 0;
+  const pages = document.querySelectorAll(".page");
+
+  function showPage(n) {
+    pages.forEach(p => p.classList.remove("active"));
+    if (pages[n]) {
+      pages[n].classList.add("active");
+      currentPage = n;
+      // console.log("showPage index:", n, " id:", pages[n].id);
+    } else {
+      console.warn("showPage: no page at index", n);
+    }
+  }
+
+  // gotoPage: รับได้ทั้งเลข index หรือ id ของหน้า
+  function gotoPage(target) {
+    if (typeof target === "number") {
+      showPage(target);
+      return;
+    }
+    // ถ้าเป็น string ให้หา index ของหน้า id นั้น
+    const list = Array.from(pages);
+    const idx = list.findIndex(p => p.id === target);
+    if (idx !== -1) {
+      showPage(idx);
+    } else {
+      console.warn("gotoPage: ไม่พบหน้า id =", target);
+    }
+  }
+
+  // (ไม่บังคับ) ฟังก์ชัน nextPage ถ้าต้องการใช้แบบลำดับ
+  function nextPage() {
+    showPage(currentPage + 1);
+  }
+
+  // หัวใจลอย
+  function showHearts() {
+    const container = document.querySelector(".hearts");
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      heart.innerHTML = "💖";
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 3500);
+    }
+  }
+
+  // เริ่มที่หน้าแรก (index 0)
+  showPage(0);
+</script>
+
+</body>
+</html>
